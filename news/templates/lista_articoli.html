@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{%block title%} {{ articolo.titolo }} {%endblock title%}
+
+{%block content%}
+     {%if pk %}
+     <h3>Articoli di un giornalista</h3>
+     {%else%}
+     <h3>Tutti gli articoli </h3>
+     {%endif%}
+     {% for articolo in articoli%}
+        <h1>Titolo: {{ articolo.titolo }}</h1>
+        <h3>Contenuto: {{ articolo.contenuto }}</h3>
+        <h5>Autore: {{ articolo.giornalista }}</h5>
+        <hr>
+    {% endfor %}
+   
+{%endblock content%}
