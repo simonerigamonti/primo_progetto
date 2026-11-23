@@ -51,3 +51,24 @@ def listaArticoli(request, pk=None):
         'pk':pk
     }
     return render(request, 'lista_articoli.html', context)
+
+def queryBase(request):
+
+    articoli_cognome = Articolo.objects.filter(giornalista__cognome='Rossi')
+    
+    numero_totale_articoli = Articolo.objects.count()
+    
+    giornalista_3 = Giornalista.objects.get(id=3)
+    numero_articoli_giornalista_3 = Articolo.objects.filter(giornalista = giornalista_3).count()
+
+    articoli_ordinati = Articolo.objects.order_by('-visualizzazioni')
+
+    articoli_senza_visualizzazioni = Articolo.objects.filter(visualizzazioni=0)
+    context = {
+            'articoli_cognome': articoli_cognome,
+            'numero_totale_articoli':numero_totale_articoli,
+            'numero_articoli_giornalista_3':numero_articoli_giornalista_3,
+            'articoli_ordinati':articoli_ordinati,
+            'articoli_senza_visualizzazioni':articoli_senza_visualizzazioni,
+        }
+    return render(request, 'query.html', context)

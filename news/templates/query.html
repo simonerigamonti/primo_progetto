@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{%block title%} {{ articolo.titolo }} {%endblock title%}
+
+{%block content%}
+    <h3>1) Articoli di Rossi</h3>
+     {% for articolo in articoli_cognome%}
+        <h3>Titolo: {{ articolo.titolo }}</h3>
+        <h4>Contenuto: {{ articolo.contenuto }}</h4>
+        <h5>Autore: {{ articolo.giornalista }}</h5>
+        <hr>
+    {% endfor %}
+   <h4>2) numero_totale_articoli</h4>
+   {{numero_totale_articoli}}
+   <h4>3) Numero articoli scritti da un giornalista specifico</h4>
+   {{numero_articoli_giornalista_3}}
+   <h4>4) Ordinare gli articoli per numero di visualizzazioni in ordine decrescente</h4>
+   {{articoli_ordinati}}
+   <h4>5) Tutti gli articoli che non hanno visualizzazioni</h4>
+   {{articoli_senza_visualizzazioni}}
+{%endblock content%}
