@@ -4,15 +4,20 @@
 
 {%block content%}
      {%if pk %}
-     <h3>Articoli di un giornalista</h3>
+     <h2>Articoli di un giornalista</h2>
      {%else%}
-     <h3>Tutti gli articoli </h3>
+     <h2>Tutti gli articoli </h2>
      {%endif%}
+     <hr>
      {% for articolo in articoli%}
-        <h1>Titolo: {{ articolo.titolo }}</h1>
-        <h3>Contenuto: {{ articolo.contenuto }}</h3>
-        <h5>Autore: {{ articolo.giornalista }}</h5>
+        <h4><strong>Titolo: </strong>
+            ‹a href="/news/articoli/{{ articolo.id }}">{{ articolo.titolo }}</a>
+        </h4>
+        <p><strong>Contenuto: </strong>{{ articolo.contenuto }}</p>
+        <p><strong>Autore: </strong>
+            ‹a href={% url 'news:giornalista_detail' articolo.giornalista.id %}>{{ articolo.giornalista }}</a›
+        </p>
         <hr>
     {% endfor %}
-   
+    
 {%endblock content%}

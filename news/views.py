@@ -1,3 +1,5 @@
+import datetime
+
 from django.shortcuts import render, get_object_or_404
 from .models import Articolo, Giornalista
 
@@ -64,11 +66,72 @@ def queryBase(request):
     articoli_ordinati = Articolo.objects.order_by('-visualizzazioni')
 
     articoli_senza_visualizzazioni = Articolo.objects.filter(visualizzazioni=0)
+
+    articolo_piu_visualizzato =Articolo.objects.order_by('-visualizzazioni').first()
+
+    giornalisti_data = Giornalista.objects.filter(anno_di_nascita__gt=datetime.date(1990, 1, 1))
+
+    articoli_del_giorno = Articolo.objects.filter(data=datetime.date(2023, 1, 1))
+    
+    articoli_periodo = Articolo.objects.filter(data__range=(datetime.date(2023, 1, 1), datetime.date(2023, 12, 31)))
+    
+    giornalisti_nati = Giornalista.objects.filter(anno_di_nascita__lt=datetime.date(1980, 1, 1))
+    articoli_giornalisti = Articolo.objects.filter(giornalista__in=giornalisti_nati)
+    
+    giornalista_giovane = Giornalista.objects.order_by('anno_di_nascita').first()
+    
+    giornalista_anziano = Giornalista.objects.order_by('-anno_di_nascita').first()
+    
+    ultimi = Articolo.objects.order_by('-data')[:5]
+
+    articoli_minime_visualizzazioni = Articolo.objects.filter(visualizzazioni__gte=100)
+    
+    articoli_parola = Articolo.objects.filter(titolo__icontains='importante')
+
+    articoli_mese_anno = Articolo.objects.filter(data__month=1, data__year=2023)
+    
+    giornalisti_con_articoli_popolari = Giornalista.objects.filter(articoli__visualizzazioni__gte=100).distinct()
+    
+    data = datetime.date(1990, 1, 1)
+    visualizzazioni = 50
+    articoli_con_and = Articolo.objects.filter(giornalista__anno_di_nascita__gt=data, visualizzazioni__gte=visualizzazioni)
+    
+    # Per mettere in OR le condizioni utilizzare l’operatore Q
+    from django.db.models import Q
+    
+    articoli_con_or = Articolo.objects.filter(Q(giornalista__anno_di_nascita__gt=data) | Q(visualizzazioni__lte=visualizzazioni))
+    
+    # Per il NOT (~) utilizzare l’operatore Q
+    articoli_con_not = Articolo.objects.filter(~Q(giornalista__anno_di_nascita__lt=data))
+    
+    #oppure il metodo exclude
+    articoli_con_not = Articolo.objects.exclude(giornalista__anno_di_nascita__lt=data)
+
     context = {
             'articoli_cognome': articoli_cognome,
             'numero_totale_articoli':numero_totale_articoli,
             'numero_articoli_giornalista_3':numero_articoli_giornalista_3,
             'articoli_ordinati':articoli_ordinati,
             'articoli_senza_visualizzazioni':articoli_senza_visualizzazioni,
+            'articolo_piu_visualizzato':articolo_piu_visualizzato,
+            'giornalisti_data':giornalisti_data,
+            'articoli_del_giorno':articoli_del_giorno,
+            'articoli_periodo':articoli_periodo,
+            'articoli_giornalisti':articoli_giornalisti,
+            'giornalista_giovane':giornalista_giovane,
+            'giornalista_anziano':giornalista_anziano,
+            'ultimi':ultimi,
+            'articoli_minime_visualizzazioni':articoli_minime_visualizzazioni,
+            'articoli_parola':articoli_parola,
+            'articoli_mese_anno':articoli_mese_anno,
+            'giornalisti_con_articoli_popolari':giornalisti_con_articoli_popolari,
+            'articoli_con_and':articoli_con_and,
+            'articoli_con_or':articoli_con_or,
+            'articoli_con_not':articoli_con_not
         }
     return render(request, 'query.html', context)
+
+def giornalistaDetailView(request, pk):
+    giornalista = get_object_or_404(Giornalista, pk=pk)
+    context = {"giornalista": giornalista}
+    return render(request, "giornalista_detail.html", context)

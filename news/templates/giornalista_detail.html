@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{%block title%} {{ articolo.titolo }} {%endblock title%}
+
+{%block content%}
+    <h2>Dettagli del giornalista</h2>
+    <h3>Nome: {{ giornalista.nome }}</h3>
+    <h4>Cognome: {{ giornalista.cognome }}</h4>
+    <h5>Anno di nascita: {{ giornalista.anno_di_nascita }}</h5> 
+{%endblock content%}
