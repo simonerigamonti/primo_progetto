@@ -71,13 +71,14 @@ def queryBase(request):
 
     giornalisti_data = Giornalista.objects.filter(anno_di_nascita__gt=datetime.date(1990, 1, 1))
 
-    articoli_del_giorno = Articolo.objects.filter(data=datetime.date(2023, 1, 1))
+    articoli_del_giorno = Articolo.objects.filter(data=datetime.date(2026, 11, 23))
     
     articoli_periodo = Articolo.objects.filter(data__range=(datetime.date(2023, 1, 1), datetime.date(2023, 12, 31)))
     
     giornalisti_nati = Giornalista.objects.filter(anno_di_nascita__lt=datetime.date(1980, 1, 1))
+    print(giornalisti_nati)
     articoli_giornalisti = Articolo.objects.filter(giornalista__in=giornalisti_nati)
-    
+    print(articoli_giornalisti)
     giornalista_giovane = Giornalista.objects.order_by('anno_di_nascita').first()
     
     giornalista_anziano = Giornalista.objects.order_by('-anno_di_nascita').first()

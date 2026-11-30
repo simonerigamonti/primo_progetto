@@ -3,49 +3,71 @@
 {%block title%} {{ articolo.titolo }} {%endblock title%}
 
 {%block content%}
-    <h3>1) Articoli di Rossi</h3>
+    <h4>1) Articoli di Rossi</h4>
      {% for articolo in articoli_cognome%}
-        <h3>Titolo: {{ articolo.titolo }}</h3>
-        <h4>Contenuto: {{ articolo.contenuto }}</h4>
-        <h5>Autore: {{ articolo.giornalista }}</h5>
-        <hr>
+        <p><strong>Titolo:</strong> {{ articolo.titolo }}</p>
+        <p><strong>Contenuto:</strong> {{ articolo.contenuto }}</p>
+        <p><strong>Autore:</strong> {{ articolo.giornalista }}</p>
     {% endfor %}
+    <hr>
     <h4>2) numero_totale_articoli</h4>
     {{numero_totale_articoli}}
+    <hr>
     <h4>3) Numero articoli scritti da un giornalista specifico</h4>
     {{numero_articoli_giornalista_3}}
+    <hr>
     <h4>4) Ordinare gli articoli per numero di visualizzazioni in ordine decrescente</h4>
-    {{articoli_ordinati}}
+     {% for articoli in articoli_ordinati%}
+    {{articoli}}<br>
+    {%endfor%}
+    <hr>
     <h4>5) Tutti gli articoli che non hanno visualizzazioni</h4>
-    {{articoli_senza_visualizzazioni}}
+    {% for articoli in articoli_senza_visualizzazioni%}
+    {{articoli}}<br>
+    {%endfor%}
+    <hr>
     <h4>6) Articolo più visualizzato</h4>
     {{articolo_piu_visualizzato}}
+    <hr>
     <h4>7) Tutti i giornalisti nati dopo una certa data</h4>
     {{giornalisti_data}}
+    <hr>
     <h4>8) Tutti gli articoli pubblicati in una data specifica</h4>
     {{articoli_del_giorno}}
+    <hr>
     <h4>9) Tutti gli articoli pubblicati in un certo periodo</h4>
     {{articoli_periodo}}
+    <hr>
     <h4>10) Articoli scritti da giornalisti nati prima del 1980</h4>
     {{articoli_giornalisti}}
+    <hr>
     <h4>11) Giornalista più giovane</h4>
     {{giornalista_giovane}}
+    <hr>
     <h4>12) Giornalista più anziano</h4>
     {{giornalista_anziano}}
+    <hr>
     <h4>13) Gli ultimi 5 articoli pubblicati</h4>
     {{ultimi}}
+    <hr>
     <h4>14) Tutti gli articoli con un certo numero minimo di visualizzazioni</h4>
     {{articoli_minime_visualizzazioni}}
+    <hr>
     <h4>15) Tutti gli articoli che contengono una certa parola nel titolo</h4>
     {{articoli_parola}}
+    <hr>
     <h4>16) Tutti gli articoli pubblicati in un certo mese e anno</h4>
     {{articoli_mese_anno}}
+    <hr>
     <h4>17) Tutti i giornalisti che hanno scritto almeno un articolo con più di 100 visualizzazioni</h4>
     {{giornalisti_con_articoli_popolari}}
+    <hr>
     <h4>18) Tutti gli articoli scritti da giornalisti nati dopo il 1990 e con più di 50 visualizzazioni</h4>
     {{articoli_con_and}}
+    <hr>
     <h4>19) Tutti gli articoli scritti da giornalisti nati dopo il 1990 o con meno di 50 visualizzazioni</h4>
     {{articoli_con_or}}
+    <hr>
     <h4>20) Tutti gli articoli scritti da giornalisti nati dopo il 1990</h4>
     {{articoli_con_not}}
 {%endblock content%}
