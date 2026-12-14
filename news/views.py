@@ -134,5 +134,9 @@ def queryBase(request):
 
 def giornalistaDetailView(request, pk):
     giornalista = get_object_or_404(Giornalista, pk=pk)
-    context = {"giornalista": giornalista}
+    articoli = Articolo.objects.filter(giornalista = giornalista)
+    context = {"giornalista": giornalista, 'articoli': articoli}
     return render(request, "giornalista_detail.html", context)
+
+def index_news (request):
+    return render(request, "index_news.html")

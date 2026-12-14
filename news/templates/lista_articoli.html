@@ -11,11 +11,11 @@
      <hr>
      {% for articolo in articoli%}
         <h4><strong>Titolo: </strong>
-            ‹a href="/news/articoli/{{ articolo.id }}">{{ articolo.titolo }}</a>
+            <a href="/news/articoli/{{ articolo.id }}">{{ articolo.titolo }}</a>
         </h4>
         <p><strong>Contenuto: </strong>{{ articolo.contenuto }}</p>
         <p><strong>Autore: </strong>
-            ‹a href={% url 'news:giornalista_detail' articolo.giornalista.id %}>{{ articolo.giornalista }}</a›
+            <a href={% url 'news:giornalista_detail' articolo.giornalista.id %}>{{ articolo.giornalista }}</a>
         </p>
         <hr>
     {% endfor %}

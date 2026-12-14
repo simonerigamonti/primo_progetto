@@ -2,6 +2,9 @@ from django.shortcuts import render
 import datetime
 
 # Create your views here.
+def index_secondaApp (request):
+    return render(request, "index_secondaApp.html")
+
 def esempio_for(request):
     dic = { 'list1' : [1, datetime.date(2019, 7, 16), 'Do not give up!'],
             'list2' : [1, datetime.date(2023, 1, 10), 'Do not give up!'],

@@ -1,10 +1,11 @@
 from django.urls import path
-from .views import giornalistaDetailView, home, articoloDetailView, listaArticoli, queryBase
+from .views import giornalistaDetailView, home, articoloDetailView, listaArticoli, queryBase, index_news
 
 app_name = 'news'
 
 urlpatterns = [
-    path('', home, name="homeview"),
+    path('', index_news, name="index_news"),
+    path('home', home, name="homeview"),
     path("articoli/<int:pk>", articoloDetailView, name="articolo_detail"),
     path("giornalisti/<int:pk>", giornalistaDetailView, name="giornalista_detail"),
     path("lista_articoli/", listaArticoli, name="lista_articoli"),
